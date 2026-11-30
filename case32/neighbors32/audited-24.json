@@ -1,0 +1,8 @@
+{
+  "graph": 24,
+  "solver": "cellsearch.py",
+  "certificate": "cells-24.jsonl",
+  "bytes": 177638,
+  "sha256": "b0b415ef92b1396fe353b35255995ceeba3f0d2f8cf0ac2a88d7a6c19cdaefcf",
+  "replay": "frame 24 verify False {0: 1, 1: 4, 2: 32, 3: 310, 4: 488} 3.27"
+}

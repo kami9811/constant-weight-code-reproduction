@@ -1,0 +1,8 @@
+{
+  "graph": 30,
+  "solver": "quickscreen.py",
+  "certificate": "quick-30.jsonl",
+  "bytes": 13567582,
+  "sha256": "76dfc6c865e7a5ef100c8807dd8da8dea877be7b67a8703b00d883d661d298e3",
+  "replay": "frame 30 verify False {0: 1, 1: 11, 2: 233, 3: 7054, 4: 63574} 124.32"
+}

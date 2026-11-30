@@ -1,0 +1,8 @@
+{
+  "graph": 22,
+  "solver": "quickscreen.py",
+  "certificate": "quick-22.jsonl",
+  "bytes": 21252656,
+  "sha256": "a5e9f82302755f6855f3871795e5a2cdfa537042df7f9b2c72b7dfb3f79a4c80",
+  "replay": "frame 22 verify False {0: 1, 1: 14, 2: 384, 3: 12882, 4: 140317} 284.32"
+}

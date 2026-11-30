@@ -1,0 +1,20 @@
+[
+  {
+    "target": "case27/brouwer-i27.12",
+    "name": "i27.12",
+    "url": "https://aeb.win.tue.nl/codes/cwc/d14/i27.12",
+    "sha256": "578965f1116895fe1a40e0e4eb54c80c1a086ab4340fa1c0a9ebb7657a67d229"
+  },
+  {
+    "target": "case29/lower29-source.txt",
+    "name": "i29.11",
+    "url": "https://aeb.win.tue.nl/codes/cwc/d14/i29.11",
+    "sha256": "dd243b92b2b403a3c2e094a01011f7338a040b0226a0197544e78202f508dcf3"
+  },
+  {
+    "target": "case32/brouwer-a32.16.13.25",
+    "name": "a32.16.13.25",
+    "url": "https://aeb.win.tue.nl/codes/cwc/d16/a32.16.13.25",
+    "sha256": "c2e937f6fe6962160b1e0e302ee139530eabdec7ab38eacd553edbb83852e427"
+  }
+]

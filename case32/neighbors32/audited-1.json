@@ -1,0 +1,8 @@
+{
+  "graph": 1,
+  "solver": "ordered32.py",
+  "certificate": "ordered-1.jsonl",
+  "bytes": 2351523,
+  "sha256": "dc54015f3be905e5afa8dca5c17c58e57ebd82f3c9128dcc9f95823c16a85c7a",
+  "replay": "ordered 1 verify False {(0, 0): 1, (1, 1): 12, (2, 2): 186, (3, 3): 3383, (4, 4): 14944, (4, 3): 535, (3, 2): 36, (5, 4): 1785, (5, 3): 39, (6, 4): 18, (2, 1): 2, (4, 2): 4} 210.21"
+}

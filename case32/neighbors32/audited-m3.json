@@ -1,0 +1,8 @@
+{
+  "graph": "m3",
+  "solver": "quickmatch.py",
+  "certificate": "quickmatch-3.jsonl",
+  "bytes": 3389495,
+  "sha256": "1098e4490f9c5152a172c083e77a838f81b0141685f4dbd0cbce706b6be3c485",
+  "replay": "frame g0t3 verify False {0: 1, 1: 12, 2: 251, 3: 4935, 4: 28122} 212.43"
+}

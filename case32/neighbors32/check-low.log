@@ -1,0 +1,6 @@
+E=2 {'proved leaves': 115, 'covered interior': 9}
+canonical-cert-3-0.json {'proved leaves': 29, 'covered interior': 5}
+canonical-cert-3-1.json {'proved leaves': 18, 'covered interior': 3}
+canonical-cert-3-2.json {'proved leaves': 69, 'covered interior': 9}
+canonical-cert-3-6.json {'proved leaves': 5, 'covered interior': 2}
+canonical-cert-3-7.json {'proved leaves': 31, 'covered interior': 5}

@@ -1,0 +1,8 @@
+{
+  "graph": 13,
+  "solver": "spinesearch.py",
+  "certificate": "spine-13.jsonl",
+  "bytes": 6242694,
+  "sha256": "e46abd2411cc5f3e589f32be0f380e1d92766a92d50beb2897a1f6af29fbe85f",
+  "replay": "frame 13 verify False {0: 1, 1: 5, 2: 43, 3: 1001, 4: 10255, 5: 22} 36.93"
+}

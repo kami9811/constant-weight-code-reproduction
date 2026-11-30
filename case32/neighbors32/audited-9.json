@@ -1,0 +1,8 @@
+{
+  "graph": 9,
+  "solver": "quickscreen.py",
+  "certificate": "quick-9.jsonl",
+  "bytes": 11546420,
+  "sha256": "a4da7356200b2be4d0c1dc89a80e18f50fb0eae215d6ba4051c987314af97a53",
+  "replay": "frame 9 verify False {0: 1, 1: 11, 2: 275, 3: 7906, 4: 54296, 5: 3} 107.04"
+}

@@ -1,0 +1,3 @@
+Counter({'nonsingular augmented Grams': 66, 'two independent short relations forced': 66, 'negative determinant, already impossible': 2})
+Independent generation reproduced all 495 cases and orbit Gram arrays.
+The 25-word witness has weight 13 and minimum distance 16.

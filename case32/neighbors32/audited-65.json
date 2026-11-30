@@ -1,0 +1,8 @@
+{
+  "graph": 65,
+  "solver": "axissearch.py",
+  "certificate": "axis-65.jsonl",
+  "bytes": 1508251,
+  "sha256": "d8d8a53a2d2406dc821b30d56937aee236dd0a7de04264199b5dcc8092314190",
+  "replay": "frame 65 verify False {0: 1, 1: 6, 2: 96, 3: 1571, 4: 8457, 5: 2} 48.03"
+}

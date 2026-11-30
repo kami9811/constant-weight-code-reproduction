@@ -1,0 +1,8 @@
+{
+  "graph": 42,
+  "solver": "focussearch.py",
+  "certificate": "focus-42.jsonl",
+  "bytes": 8110,
+  "sha256": "4d7b77ec8e8e2c8b84de615559a517c52d1472ea90ce9beea93ad27296d276b8",
+  "replay": "frame 42 verify False {0: 1, 1: 1, 2: 6, 3: 20, 4: 1} 0.1"
+}

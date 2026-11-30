@@ -1,0 +1,8 @@
+{
+  "graph": 27,
+  "solver": "minsearch.py",
+  "certificate": "minimum-27.jsonl",
+  "bytes": 525574,
+  "sha256": "8b01011da2102c5d0a46759b37e109810eda0da1688d5568680dc035afe81347",
+  "replay": "frame 27 verify False {0: 1, 1: 12, 2: 106, 3: 1071, 4: 1275} 23.04"
+}

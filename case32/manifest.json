@@ -1,0 +1,2278 @@
+{
+  "graphs": [
+    {
+      "id": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "matching-ternary-farkas.json",
+      "replay_command": [
+        "check_matching_all.py"
+      ],
+      "expected": "all five matching regimes excluded"
+    },
+    {
+      "id": 1,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "ordered-1.jsonl",
+      "replay_command": [
+        "ordered32.py",
+        "verify",
+        "7200",
+        "1"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "quick-2.jsonl",
+      "replay_command": [
+        "quickscreen.py",
+        "verify",
+        "14400",
+        "2"
+      ],
+      "expected": "frame 2 verify False "
+    },
+    {
+      "id": 3,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "cells-3.jsonl",
+      "replay_command": [
+        "cellsearch.py",
+        "verify",
+        "7200",
+        "3"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 4,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "axis-4.jsonl",
+      "replay_command": [
+        "axissearch.py",
+        "verify",
+        "7200",
+        "4"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 5,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "ordered-5.jsonl",
+      "replay_command": [
+        "ordered32.py",
+        "verify",
+        "7200",
+        "5"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 6,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-6.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "6"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 7,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "quick-7.jsonl",
+      "replay_command": [
+        "quickscreen.py",
+        "verify",
+        "14400",
+        "7"
+      ],
+      "expected": "frame 7 verify False "
+    },
+    {
+      "id": 8,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-8.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "8"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 9,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "quick-9.jsonl",
+      "replay_command": [
+        "quickscreen.py",
+        "verify",
+        "7200",
+        "9"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 10,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "quick-10.jsonl",
+      "replay_command": [
+        "quickscreen.py",
+        "verify",
+        "14400",
+        "10"
+      ],
+      "expected": "frame 10 verify False "
+    },
+    {
+      "id": 11,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "cone-11.jsonl",
+      "replay_command": [
+        "conetree.py",
+        "verify",
+        "7200",
+        "11"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 12,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "adaptive-cert-5-12.json",
+      "replay_command": [
+        "check_adaptive.py",
+        "adaptive-cert-5-12.json"
+      ],
+      "expected": "adaptive-cert-5-12.json {"
+    },
+    {
+      "id": 13,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "spine-13.jsonl",
+      "replay_command": [
+        "spinesearch.py",
+        "verify",
+        "7200",
+        "13"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-14.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "14"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 15,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "cone-15.jsonl",
+      "replay_command": [
+        "conetree.py",
+        "verify",
+        "7200",
+        "15"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 16,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-16.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "16"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 17,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-17.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "17"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 18,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "axis-18.jsonl",
+      "replay_command": [
+        "axissearch.py",
+        "verify",
+        "7200",
+        "18"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 19,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-19.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "19"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 20,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "quick-20.jsonl",
+      "replay_command": [
+        "quickscreen.py",
+        "verify",
+        "7200",
+        "20"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 21,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "axis-21.jsonl",
+      "replay_command": [
+        "axissearch.py",
+        "verify",
+        "7200",
+        "21"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 22,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "quick-22.jsonl",
+      "replay_command": [
+        "quickscreen.py",
+        "verify",
+        "7200",
+        "22"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 23,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-23.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "23"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 24,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "cells-24.jsonl",
+      "replay_command": [
+        "cellsearch.py",
+        "verify",
+        "7200",
+        "24"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 25,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "minimum-25.jsonl",
+      "replay_command": [
+        "minsearch.py",
+        "verify",
+        "7200",
+        "25"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 26,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-26.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "26"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 27,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "minimum-27.jsonl",
+      "replay_command": [
+        "minsearch.py",
+        "verify",
+        "7200",
+        "27"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 28,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-28.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "28"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 29,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "minimum-29.jsonl",
+      "replay_command": [
+        "minsearch.py",
+        "verify",
+        "7200",
+        "29"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 30,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "quick-30.jsonl",
+      "replay_command": [
+        "quickscreen.py",
+        "verify",
+        "7200",
+        "30"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 31,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "cells-31.jsonl",
+      "replay_command": [
+        "cellsearch.py",
+        "verify",
+        "7200",
+        "31"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 32,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "quick-32.jsonl",
+      "replay_command": [
+        "quickscreen.py",
+        "verify",
+        "7200",
+        "32"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 33,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "star.jsonl",
+      "replay_command": [
+        "star_cert.py",
+        "verify"
+      ],
+      "expected": "5 229"
+    },
+    {
+      "id": 34,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "star.jsonl",
+      "replay_command": [
+        "star_cert.py",
+        "verify"
+      ],
+      "expected": "5 229"
+    },
+    {
+      "id": 35,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "star.jsonl",
+      "replay_command": [
+        "star_cert.py",
+        "verify"
+      ],
+      "expected": "5 229"
+    },
+    {
+      "id": 36,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "star.jsonl",
+      "replay_command": [
+        "star_cert.py",
+        "verify"
+      ],
+      "expected": "5 229"
+    },
+    {
+      "id": 37,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "adaptive-cert-5-37.json",
+      "replay_command": [
+        "check_adaptive.py",
+        "adaptive-cert-5-37.json"
+      ],
+      "expected": "adaptive-cert-5-37.json {"
+    },
+    {
+      "id": 38,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "adaptive-cert-5-38.json",
+      "replay_command": [
+        "check_adaptive.py",
+        "adaptive-cert-5-38.json"
+      ],
+      "expected": "adaptive-cert-5-38.json {"
+    },
+    {
+      "id": 39,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "adaptive-cert-5-39.json",
+      "replay_command": [
+        "check_adaptive.py",
+        "adaptive-cert-5-39.json"
+      ],
+      "expected": "adaptive-cert-5-39.json {"
+    },
+    {
+      "id": 40,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "star.jsonl",
+      "replay_command": [
+        "star_cert.py",
+        "verify"
+      ],
+      "expected": "5 229"
+    },
+    {
+      "id": 41,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "adaptive-cert-5-41.json",
+      "replay_command": [
+        "check_adaptive.py",
+        "adaptive-cert-5-41.json"
+      ],
+      "expected": "adaptive-cert-5-41.json {"
+    },
+    {
+      "id": 42,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-42.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "42"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 43,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "star.jsonl",
+      "replay_command": [
+        "star_cert.py",
+        "verify"
+      ],
+      "expected": "5 229"
+    },
+    {
+      "id": 44,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-44.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "44"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 45,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-45.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "45"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 46,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-46.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "46"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 47,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "cells-47.jsonl",
+      "replay_command": [
+        "cellsearch.py",
+        "verify",
+        "7200",
+        "47"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 48,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-48.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "48"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 49,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-49.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "49"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 50,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "axis-50.jsonl",
+      "replay_command": [
+        "axissearch.py",
+        "verify",
+        "7200",
+        "50"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 51,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "cells-51.jsonl",
+      "replay_command": [
+        "cellsearch.py",
+        "verify",
+        "7200",
+        "51"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 52,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-52.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "52"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 53,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "axis-53.jsonl",
+      "replay_command": [
+        "axissearch.py",
+        "verify",
+        "7200",
+        "53"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 54,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "star.jsonl",
+      "replay_command": [
+        "star_cert.py",
+        "verify"
+      ],
+      "expected": "5 229"
+    },
+    {
+      "id": 55,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-55.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "55"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 56,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "cells-56.jsonl",
+      "replay_command": [
+        "cellsearch.py",
+        "verify",
+        "7200",
+        "56"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 57,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-57.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "57"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 58,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-58.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "58"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 59,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-59.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "59"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 60,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-60.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "60"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 61,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-61.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "61"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 62,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "axis-62.jsonl",
+      "replay_command": [
+        "axissearch.py",
+        "verify",
+        "7200",
+        "62"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 63,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "focus-63.jsonl",
+      "replay_command": [
+        "focussearch.py",
+        "verify",
+        "7200",
+        "63"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 64,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "axis-64.jsonl",
+      "replay_command": [
+        "axissearch.py",
+        "verify",
+        "7200",
+        "64"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "id": 65,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "status": "excluded",
+      "certificate": "axis-65.jsonl",
+      "replay_command": [
+        "axissearch.py",
+        "verify",
+        "7200",
+        "65"
+      ],
+      "expected": " verify False "
+    }
+  ],
+  "completed_matching_subcases": [
+    {
+      "branch": 0,
+      "certificate": "focus-match0.jsonl",
+      "replay_command": [
+        "focusmatch.py",
+        "verify",
+        "7200",
+        "0"
+      ],
+      "expected": "frame match0 verify False "
+    },
+    {
+      "branch": 1,
+      "certificate": "focus-match1.jsonl",
+      "replay_command": [
+        "focusmatch.py",
+        "verify",
+        "7200",
+        "1"
+      ],
+      "expected": "frame match1 verify False "
+    },
+    {
+      "branch": 2,
+      "certificate": "focus-match2.jsonl",
+      "replay_command": [
+        "focusmatch.py",
+        "verify",
+        "7200",
+        "2"
+      ],
+      "expected": "frame match2 verify False "
+    },
+    {
+      "branch": 3,
+      "certificate": "quickmatch-3.jsonl",
+      "replay_command": [
+        "quickmatch.py",
+        "verify",
+        "7200",
+        "3"
+      ],
+      "expected": " verify False "
+    },
+    {
+      "branch": 4,
+      "certificate": "ordered-m4.jsonl",
+      "replay_command": [
+        "ordered32.py",
+        "verify",
+        "7200",
+        "m4"
+      ],
+      "expected": " verify False "
+    }
+  ]
+}

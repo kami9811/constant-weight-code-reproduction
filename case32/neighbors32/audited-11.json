@@ -1,0 +1,8 @@
+{
+  "graph": 11,
+  "solver": "conetree.py",
+  "certificate": "cone-11.jsonl",
+  "bytes": 22,
+  "sha256": "e38242a7cdc73cd3e9c6fe303be42835e5a029bcab44822a083bf15b7080138a",
+  "replay": "cone 11 verify False {0: 1} 0.1"
+}

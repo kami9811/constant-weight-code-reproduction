@@ -1,0 +1,134 @@
+"""Enumerate bases of the five-dimensional rational complement, up to defect automorphisms.
+Enumerated objects are exceptional incidences and inner products, not full 26-bit columns.
+All negative cone decisions are stored as signed integer linear functionals.
+"""
+from projector32 import *
+from fastlocal import Cuts
+from star_cert import check as checkcert
+from arith32 import PRIMES,locally_square,hil
+from pair_lp import autos
+from os import environ
+class Frame:
+ def __init__(self,j):
+    self.j=j;self.g=g=list(all_graphs(5))[j];self.n=n=nbad(g)
+    self.mk,self.tr=template(j);self.grp=autos(g,n)
+    self.types=ks=[(c,m)for c in range(2)for m in range(1<<n)if self.mk.domain[c,m]];self.ix={k:i for i,k in enumerate(ks)}
+    self.natom=len(ks);self.cs=np.array([c for c,m in ks]);self.ms=np.array([m for c,m in ks])
+    U=np.array([[m>>i&1 for i in range(n)]+[10+c-m.bit_count()]for c,m in ks])
+    ge=Geometry(Lift(g),U);self.d=ge.d if hasattr(ge,'_ms') else 0
+    if self.d<=0:raise ValueError('indefinite or empty')
+    self.sf=ge.sf;self.hs=tuple(ge.hs[p]for p in PRIMES)
+    if not ge.valid.any() or self.d<=0:raise ValueError('not positive definite')
+    self.L=ge.den;self.rad=tuple(map(int,ge.rad));self.G=ge;self.U=U
+    self.base={};self.sel=list(range(len(ks)));self.features=None;self.tt={}
+    X=U[:,:n];A=(1-self.cs)[:,None];B=1-A;self.deg=deg=np.array([sum(i in e for e in g)for i in range(n)])
+    self.D=D=np.zeros((n,n),int)
+    for i,k in g:D[i,k]+=1;D[k,i]+=1
+    ps=[(i,k)for i in range(n)for k in range(i)]
+    self.fa=np.column_stack([A,B,A*X,B*X,*[X[:,i]*X[:,k] for i,k in ps]])
+    self.fb=np.r_[14,18,5+deg,8-deg,[5-D[i,k]for i,k in ps]];self.stats=Counter()
+ @lru_cache(None)
+ def edge(self,a,b):
+    c,m=self.types[a];d,h=self.types[b];n=self.n
+    low=max(2 if c==d==0 else 3,(m&h).bit_count()+max(0,20+c+d-m.bit_count()-h.bit_count()-(26-n)))
+    hi=min(5,(m&h).bit_count()+min(10+c-m.bit_count(),10+d-h.bit_count()))
+    el=[l for l in range(low,hi+1)if self.mk.compatible(c,m,d,h,l-4+int(c==d==0))and self.tr.ok(c,m,d,h,l-4+int(c==d==0))]
+    if a not in self.base:
+        self.base[a]=list(map(int,-self.G.gcoef@self.G.V[a]+self.G.goodcoef@self.U[a]))
+    return tuple((l-4+int(c==d==0),self.base[a][b]-self.L//8*l)for l in el)
+ def system(self,atoms,ts,bas,PT):
+    # Evaluate identities on the remaining 32-k coordinate slots.
+    AA=[self.fa[atoms].T];BB=[self.fb-self.fa[bas].sum(axis=0)if len(bas)else self.fb]
+    if not bas:return AA[0],BB[0]
+    U=self.U[atoms,:self.n].T;A=1-self.cs[atoms];X=self.U[bas,:self.n];cs=self.cs[bas];T=np.array(PT).T
+    for i,a in enumerate(bas):
+        c,m=self.types[a];x=X[i];z=x if c else 1-x;e=sum(z[k]*z[l]for k,l in self.g)
+        t=ts[:,i];f=T[i];bb=np.r_[-1+2*(1-c)+x@self.deg,(9,8)[c],(3,2)[c]-e,x+3+(1-c)*self.deg-self.D@x]
+        bb=bb-np.r_[f@(1-cs),f.sum(),(f*(f-1)//2).sum(),f@X]
+        AA.append(np.vstack([A*t,t,t*(t-1)//2,U*t]));BB.append(bb)
+        for j in range(i):
+            d,h=self.types[bas[j]];y=X[j]if d else 1-X[j]
+            b=(1 if c==d else -1)*((8 if c==d==0 else 5 if c==d else -1)-z@self.D@y)-6*T[i,j]-f@T[j]
+            AA.append((t*ts[:,j])[None,:]);BB.append([b])
+    return np.vstack(AA),np.concatenate(BB)
+ def run(self,seconds,action):
+    path=Path(f'frameproof-{self.j}.jsonl');logs={}
+    if path.exists():
+        for s in path.open():
+            pref,co=json.loads(s);logs[tuple((a,tuple(x))for a,x in pref)]=co
+    out=path.open('a') if action=='build' else None;start=time.monotonic()
+    def store(key,q):
+        if out:out.write(json.dumps([key,q],separators=(',',':'))+'\n');out.flush()
+        return False
+    def node(key,K,adj,den,atoms,X,T,N,PT,grp,form,hs):
+        if time.monotonic()-start>seconds or Path('STOP-RESEARCH').exists():raise TimeoutError
+        k=len(key);self.stats[k]+=1;bas=[a for a,x in key]
+        if action=='build'and key in logs:return False
+        if not atoms:
+            if action=='verify':assert logs[key]==['empty']
+            return store(key,['empty'])
+        ats=np.array(atoms);ts=np.asarray(T,int).reshape((len(ats),k));A,b=self.system(ats,ts,bas,PT);v=np.ones(len(ats),bool)
+        if action=='verify':
+            save=logs[key]
+            if save[0]=='ray':
+                checkcert(A,b,save[1]);return False
+        cut=Cuts(A,b)
+        if action=='build'and (co:=cut.local(v,b))is not None:return store(key,['ray',co])
+        if k==5:
+            print('FRAME FRONTIER',self.j,repr(key),len(N),'elapsed',round(time.monotonic()-start,2),flush=True);return True
+        M=self.natom;reps=grp.min(axis=0);picked=set();old=dict((index,ray)for index,ray in save[1])if action=='verify'else {};rays=[]
+        # At a maximum-residual pivot the remaining trace is (5-k)*L.
+        # The upper-trace bound is exact on the residuals N/den.
+        candidates=[i for i,num in enumerate(N)if num*(32-k)>=(5-k)*den*self.L]
+        byN=sorted(candidates,key=lambda i:(N[i],atoms[i],T[i]));limit=0
+        for i in byN:
+            a=atoms[i];c,m=self.types[a];canon=(c,int(reps[m]),T[i])
+            if canon in picked:continue
+            picked.add(canon)
+            if limit and N[i]<=limit:continue
+            v=np.array([q<=N[i]for q in N])
+            if action=='verify':
+                if i in old:
+                    checkcert(A[:,v],b,old[i]);limit=N[i];rays.append([i,old[i]]);continue
+            else:
+                ray=cut.local(v,b)
+                if ray not in(None,'empty'):limit=N[i];rays.append([i,ray]);continue
+            x=X[i];u=matvec(adj,x);newden=N[i]
+            # Hasse invariant of the represented space after adding this pivot.
+            delta=newden*self.L*den;form1=self.d*newden*(self.L if (k+1)%2 else 1)
+            hs1=tuple(h^hil(form,delta,p)for p,h in zip(PRIMES,hs))
+            rem=4-k
+            if rem==0 and (not issq(form1) or any(hs1)):continue
+            if rem in (1,2) and any((rem==1 or locally_square(-form1,p)) and (h^hil(form1,-1,p)) for p,h in zip(PRIMES,hs1)):continue
+            top=[[((newden*adj[j][l]+u[j]*u[l])//den)for l in range(k)]+[-u[j]]for j in range(k)]
+            na=top+[[-q for q in u]+[den]]
+            kk=[list(rr)+[q]for rr,q in zip(K,x)]+[list(x)+[self.rad[a]]]
+            assert gramdet(kk)==newden
+            ptt=[list(rr)+[q]for rr,q in zip(PT,T[i])]+[list(T[i])+[0]]
+            nt=[];nx=[];nd=[];ns=[];ng=grp[grp[:,m]==m];squares={}
+            for b0,y,tt,n0,active in zip(atoms,X,T,N,v):
+                if not active:continue
+                off=sum(q*z for q,z in zip(u,y))
+                for t,h in self.edge(a,b0):
+                    p0=newden*n0-(den*h-off)**2
+                    if p0<0:continue
+                    assert p0%den==0
+                    DD=p0//den
+                    if rem==0 and DD:continue
+                    if rem==1 and DD:
+                        if DD not in squares:squares[DD]=issq(self.d*DD*self.L)
+                        if not squares[DD]:continue
+                    ns.append(b0);nt.append(tt+(t,));nx.append(y+(h,));nd.append(DD)
+            if node(key+((a,T[i]),),kk,na,newden,ns,nx,nt,nd,ptt,ng,form1,hs1):return True
+        if action=='verify':assert dict(rays)==old
+        return store(key,['branches',rays])
+    ids=[i for i,r in enumerate(self.rad)if r>=0]
+    try:result=node((),[],[],1,ids,[()]*len(ids),[()]*len(ids),[self.rad[i]for i in ids],[],self.grp,self.d,self.hs)
+    except TimeoutError:result='TIME'
+    if out:out.close()
+    print('frame',self.j,action,result,dict(self.stats),round(time.monotonic()-start,2),flush=True)
+if __name__=='__main__':
+ for j in map(int,sys.argv[3:]):
+    try:Frame(j).run(int(sys.argv[2]),sys.argv[1])
+    except ValueError as e:print(j,repr(e),flush=True)
+
