@@ -41,3 +41,17 @@ The final success message is `All unconditional graph exclusions replayed; A(32,
 ## Layout and integrity
 
 `contents.json` pins the restored SHA-256 for each of the 431 project files. Large files have individual gzip storage to fit ordinary Git and are expanded by `prepare.py`. The restored length-32 directory reproduces all 421 files in the original archive, including its internal checksum manifest and the external witness supplied at preparation time. [PROVENANCE.md](PROVENANCE.md) records source digests, credits and redistribution treatment.
+
+## Lean proof of the constant-weight deficit budget
+
+`ConstantWeight.budget_identity` counts pairs of rows through each column of the binary incidence matrix. Under a constant row weight and a cap on each pairwise overlap it proves that the total deficit plus the sum of the quadratic column penalties equals the budget. `ConstantWeight.deficit_le_budget` proves the bound on the total deficit, and `ConstantWeight.paper_budgets` evaluates the balanced-column budgets at lengths 27, 29 and 32 as 2, 29 and 5. The individual graph exclusions use the case verifiers described above.
+
+The [Lean source](lean/DeficitBudget.lean) includes the statements and their axiom reports. With Elan installed, run these commands from the repository root. The project pins Lean 4.32.2 and the mathlib revision. The cache command downloads the compiled dependencies for the imports in this file.
+
+```sh
+cd lean
+sed -n 's/^import //p' DeficitBudget.lean | xargs lake exe cache get
+lake build
+lake env lean DeficitBudget.lean
+lake env leanchecker --verbose DeficitBudget
+```
